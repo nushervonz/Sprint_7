@@ -8,34 +8,18 @@ def generate_fake_courier_body():
     }
 class CourierData:
    
-    CURRIER_BODY = {
-    "login": Faker().user_name(),
-    "password": Faker().password(),
-    "firstName": Faker().first_name()
-    }
     INCOMPLETE_BODY = {
-    "password": Faker().password(),
-    "firstName": Faker().first_name()
-    }
-
-
-    LOGIN_BODY = {
-    "login": CURRIER_BODY["login"],
-    "password": CURRIER_BODY["password"]
+    "password": "asds123",
+    "firstName": "John"
     }
     
     INCOMPLETE_LOGIN_BODY = {
-    "password": Faker().password()
-    }
+    "password": "asds123"    }
     
-    WRONG_PASSWORD_LOGIN_BODY = {
-    "login": LOGIN_BODY["login"],
-    "password": "wrong_password"
-    }
 
     WRONG_LOGIN_LOGIN_BODY = {
-    "login": "wrong_login",
-    "password": LOGIN_BODY["password"]
+    "login": "userusersssa",
+    "password": "pswd123sa"
     }
 
     NOT_EXISTENT_LOGIN_BODY = {

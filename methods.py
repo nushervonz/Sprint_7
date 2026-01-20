@@ -11,8 +11,23 @@ class Methods:
     @staticmethod
     @allure.step("Авторизовать курьера")
     def courier_login(body):
-        return requests.post(url=Url.LOGIN_ENDPOINT, json=body)
+        return requests.post(url=Url.LOGIN_ENDPOINT, json=body) 
     
+    @staticmethod
+    @allure.step("Получить ID курьера по данным")
+    def get_courier_id_by_data(login, password):
+        return requests.post(url=Url.LOGIN_ENDPOINT, 
+            json={"login": login, "password": password}
+        )
+    
+    @staticmethod
+    @allure.step("Получить ID курьера")
+    def get_courier_id(body):
+        response = requests.post(url=Url.LOGIN_ENDPOINT, json=body)
+        if response.status_code == 200:
+            return response.json().get("id")
+        return None
+         
 
     @staticmethod
     @allure.step("Создать заказ")
